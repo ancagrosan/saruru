@@ -31,9 +31,53 @@
         <hr class="separator">
         <p class="about">Inspirat din simplitatea și frumusețea onsenurilor japoneze.</p>
         <p class="words"><span>Funcțional</span><span>Simplu</span><span>Delicat</span></p>
+        <a class="more" href="#signup">Află când lansăm ↓</a>
     </main>
+
+    <section class="launch">
+        <p class="eyebrow">Lansare în curând</p>
+        <p>
+            Lucrăm la un mix atent formulat de săruri de baie, inspirat de băile japoneze, creat pentru a
+            transforma apa obișnuită de la robinet într-o experiență mai plăcută pentru piele.
+        </p>
+        <p>
+            Formula noastră combină ingrediente cu roluri complementare: ajută la neutralizarea
+            clorului liber din apă, o face mai alcalină și aduce beneficiile de îngrijire ale ovăzului coloidal.
+        </p>
+        <p>
+            Fără parfumuri. Fără uleiuri. Fără adaosuri inutile.<br>
+            Doar o formulă atent gândită pentru o baie mai blândă cu pielea.
+        </p>
+        <p>
+            Sarūrū se pregătește de lansare în România. Lasă-ne adresa de e-mail și te anunțăm când
+            suntem gata. Pe curând!
+        </p>
+
+        <form id="signup" class="signup" novalidate>
+            <label class="visually-hidden" for="email">Adresa de email</label>
+            <div class="signup-row">
+                <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="adresa ta de email" required>
+                <button type="submit">Anunță-mă</button>
+            </div>
+            <label class="consent">
+                <input type="checkbox" name="consent" value="yes" required>
+                <span>Vreau să primesc un email când Sarūrū se lansează. Îmi pot retrage acordul oricând.
+                    <a href="/confidentiality">Politica de confidențialitate</a></span>
+            </label>
+
+            <div class="visually-hidden" aria-hidden="true">
+                <label for="website">Lasă acest câmp gol</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+        </form>
+
+        <p class="signup-status" role="status" aria-live="polite"></p>
+    </section>
+
     <div class="paperOverlay" aria-hidden="true"></div>
+
     <script src="index.js"></script>
+    <script src="signup.js"></script>
 </body>
 
 </html>

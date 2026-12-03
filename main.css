@@ -13,6 +13,10 @@ body {
     height: 100%;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: var(--blue);
     color: var(--oat);
@@ -97,16 +101,167 @@ h1 {
 
 .paperOverlay {
     position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
     inset: 0;
     z-index: 3;
     background-repeat: repeat;
     background-image: url("./assets/images/paper-grain.jpg");
     mix-blend-mode: multiply;
     pointer-events: none;
+}
+
+.more {
+    align-self: flex-start;
+    margin-top: 3vw;
+    padding-bottom: 0.35em;
+    color: var(--salt);
+    font-size: 0.875rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+}
+
+.more:hover,
+.more:focus-visible {
+    color: var(--oat);
+}
+
+.launch {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    max-width: 56rem;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 7vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.eyebrow {
+    margin: 0 0 2rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.2em;
+}
+
+.launch p {
+    max-width: 34em;
+    margin: 0 0 1.25rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.45;
+}
+
+.signup {
+    max-width: 32rem;
+    margin-top: 2rem;
+}
+
+.signup-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.signup input[type="email"] {
+    flex: 1 1 14rem;
+    min-width: 0;
+    padding: 0.6rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--oat);
+    border-radius: 0;
+    background: transparent;
+    color: var(--salt);
+    font: inherit;
+    font-size: 1.0625rem;
+}
+
+.signup input[type="email"]::placeholder {
+    color: var(--oat);
+    opacity: 0.85;
+}
+
+.signup input[type="email"]:focus-visible {
+    outline: none;
+    box-shadow: 0 1px 0 var(--oat);
+}
+
+.signup button {
+    padding: 0.75rem 1.6rem;
+    border: 1px solid var(--oat);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--salt);
+    font: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.signup button:hover,
+.signup button:focus-visible {
+    background: var(--oat);
+    color: var(--blue-dark);
+    outline: none;
+}
+
+.signup button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#signup[hidden] {
+    display: none !important;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 1.25rem;
+    color: var(--salt);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.consent input {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--oat);
+}
+
+.consent a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+.signup-status {
+    min-height: 1.5em;
+    margin: 1rem 0 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+}
+
+.hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 @keyframes fade-in {
@@ -141,6 +296,10 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
     main,
     #hand.ready {
-        animation: none;
+        animation: backwards;
+    }
+
+    html {
+        scroll-behavior: auto;
     }
 }

@@ -54,6 +54,7 @@ const CONFIG = {
 
 let width, height, dpr, layout, tipX, tipY, waterTop;
 let grains, ripples, elapsed, lastTime, rafId;
+let heroHidden = false; // true once the page is scrolled past the animation
 
 // Roughly normal distribution in [-1, 1].
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
@@ -90,6 +91,7 @@ function init() {
   tipY = height * layout.tipY;
   waterTop = height * layout.waterTop;
   placeHand();
+  fadeWithScroll();
 
   grains = [];
   ripples = [];
@@ -158,6 +160,10 @@ function update(dt) {
 function frame(now) {
   const dt = Math.min((now - lastTime) / 16.67, 3); // 1 = one frame at 60fps
   lastTime = now;
+  if (heroHidden) {
+    rafId = requestAnimationFrame(frame); // nothing is visible, so skip the work
+    return;
+  }
   elapsed += dt / 60;
   update(dt);
   draw();
@@ -238,6 +244,17 @@ function draw() {
   drawRipples();
   drawGrains();
 }
+
+// The animation fades away as the page scrolls down to the announcement, so text never sits
+// on top of the hand or the falling salt.
+function fadeWithScroll() {
+  if (!height) return;
+  const progress = Math.min(1, scrollY / (height * 0.6));
+  canvas.style.opacity = 1 - progress;
+  hand.style.opacity = 1 - progress;
+  heroHidden = progress >= 1;
+}
+addEventListener("scroll", fadeWithScroll, { passive: true });
 
 // Phones fire "resize" whenever the address bar slides away while scrolling. The canvas keeps
 // its size then, so only start over when the size really changed (rotation, window resize).
