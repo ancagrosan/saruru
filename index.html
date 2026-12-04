@@ -25,30 +25,31 @@
 
 <body>
     <canvas id="salt" aria-hidden="true"></canvas>
-    <img id="hand" src="./assets/images/hand.svg" alt="" aria-hidden="true" />
+    <img id="hand" src="./assets/images/hand.svg" alt="" aria-hidden="true">
+
     <main>
         <h1>Sarūrū</h1>
         <hr class="separator">
         <p class="about">Inspirat din simplitatea și frumusețea onsenurilor japoneze.</p>
         <p class="words"><span>Funcțional</span><span>Simplu</span><span>Delicat</span></p>
-        <a class="more" href="#signup">Află când lansăm ↓</a>
+        <a class="more" href="#launch">Află când lansăm ↓</a>
     </main>
 
-    <section class="launch">
+    <section id="launch" class="launch">
         <p class="eyebrow">Lansare în curând</p>
-        <p>
+        <p class="launch-text">
             Lucrăm la un mix atent formulat de săruri de baie, inspirat de băile japoneze, creat pentru a
             transforma apa obișnuită de la robinet într-o experiență mai plăcută pentru piele.
         </p>
-        <p>
+        <p class="launch-text">
             Formula noastră combină ingrediente cu roluri complementare: ajută la neutralizarea
             clorului liber din apă, o face mai alcalină și aduce beneficiile de îngrijire ale ovăzului coloidal.
         </p>
-        <p>
+        <p class="launch-text">
             Fără parfumuri. Fără uleiuri. Fără adaosuri inutile.<br>
             Doar o formulă atent gândită pentru o baie mai blândă cu pielea.
         </p>
-        <p>
+        <p class="launch-text">
             Sarūrū se pregătește de lansare în România. Lasă-ne adresa de e-mail și te anunțăm când
             suntem gata. Pe curând!
         </p>
@@ -56,7 +57,8 @@
         <form id="signup" class="signup" novalidate>
             <label class="visually-hidden" for="email">Adresa de email</label>
             <div class="signup-row">
-                <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="adresa ta de email" required>
+                <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+                    placeholder="adresa ta de email" required>
                 <button type="submit">Anunță-mă</button>
             </div>
             <label class="consent">
@@ -65,13 +67,20 @@
                     <a href="/confidentiality">Politica de confidențialitate</a></span>
             </label>
 
+            <!-- Honeypot: invisible to people, bots fill it in -->
             <div class="visually-hidden" aria-hidden="true">
                 <label for="website">Lasă acest câmp gol</label>
                 <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
         </form>
 
-        <p class="signup-status" role="status" aria-live="polite"></p>
+        <p class="signup-status" role="status" aria-live="polite" 
+            data-invalid-email="Introdu o adresă de email validă."
+            data-need-consent="Bifează acordul ca să te putem anunța." 
+            data-sending="Se trimite…"
+            data-success="Mulțumim! Te anunțăm prin email când Sarūrū este disponibil."
+            data-error="Nu am reușit să salvăm. Încearcă din nou.">
+        </p>
     </section>
 
     <div class="paperOverlay" aria-hidden="true"></div>

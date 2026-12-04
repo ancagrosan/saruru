@@ -1,24 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#526865">
     <title>Politica de confidențialitate | Sarūrū</title>
-    <meta name="description" content="Află cum colectăm, folosim și protejăm datele personale pe site-ul Sarūrū.">
-
+    <meta name="description" content="Cum colectăm, folosim și protejăm datele personale pe site-ul Sarūrū.">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400&display=swap"
+        rel="stylesheet">
 
     <style>
         :root {
-            --background: #f8f7f3;
-            --text: #34352f;
-            --muted: #77786f;
-            --accent: #777c68;
-            --line: #e5e3dc;
-            --content-width: 720px;
+            --blue: #526865;
+            --blue-dark: #264848;
+            --oat: #e5e2c6;
+            --salt: #FCFBF6;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Inter', system-ui, sans-serif;
         }
 
         * {
@@ -27,361 +31,233 @@
 
         body {
             margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 16px;
-            line-height: 1.75;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        header {
-            padding: 32px 24px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .header-inner {
-            max-width: 1080px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            color: var(--text);
-            font-size: 25px;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-decoration: none;
-        }
-
-        .back-link {
-            color: var(--muted);
-            font-size: 13px;
-            text-decoration: none;
-        }
-
-        .back-link:hover {
-            color: var(--text);
-        }
-
-        main {
-            width: min(100% - 40px, var(--content-width));
-            margin: 0 auto;
-            padding: 76px 0 100px;
-        }
-
-        .eyebrow {
-            margin-bottom: 12px;
-            color: var(--accent);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            margin: 0 0 12px;
-            font-size: clamp(32px, 6vw, 46px);
-            font-weight: 400;
-            line-height: 1.2;
-            letter-spacing: -0.035em;
-        }
-
-        .updated {
-            margin-bottom: 48px;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        h2 {
-            margin: 38px 0 12px;
-            font-size: 19px;
-            font-weight: 500;
-            letter-spacing: -0.01em;
-        }
-
-        p {
-            margin: 0 0 16px;
-        }
-
-        ul {
-            margin: 0 0 20px;
-            padding-left: 22px;
-        }
-
-        li {
-            margin-bottom: 8px;
+            background: var(--blue);
+            color: var(--salt);
+            font: 1rem/1.75 var(--font-sans);
         }
 
         a {
-            color: var(--accent);
-            text-underline-offset: 3px;
+            color: var(--oat);
+            text-underline-offset: 0.2em;
         }
 
-        strong {
-            font-weight: 600;
+        .top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            max-width: 62rem;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
         }
 
-        footer {
-            padding: 28px 24px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 12px;
-            text-align: center;
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--oat);
         }
 
-        @media (max-width: 600px) {
-            header {
-                padding: 24px 20px;
-            }
+        .back {
+            font-size: 0.8125rem;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+        }
 
-            main {
-                padding-top: 52px;
-                padding-bottom: 72px;
-            }
+        .back:hover,
+        .back:focus-visible {
+            text-decoration: underline;
+        }
 
-            .header-inner {
-                gap: 16px;
-            }
+        article {
+            width: min(100% - 3rem, 44rem);
+            margin: 0 auto;
+            padding: 3rem 0 6rem;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-family: var(--font-serif);
+            font-size: clamp(2.25rem, 6vw, 3.5rem);
+            font-weight: 500;
+            line-height: 1.1;
+            color: var(--oat);
+        }
+
+        h2 {
+            margin: 2.5rem 0 0.75rem;
+            font-family: var(--font-serif);
+            font-size: 1.625rem;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--oat);
+        }
+
+        p,
+        ul {
+            margin: 0 0 1rem;
+        }
+
+        ul {
+            padding-left: 1.4rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .updated {
+            margin-bottom: 2.5rem;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            color: var(--oat);
+        }
+
+        .paperOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 3;
+            background-image: url("/assets/images/paper-grain.jpg");
+            background-repeat: repeat;
+            mix-blend-mode: multiply;
+            pointer-events: none;
         }
     </style>
 </head>
 
 <body>
-
-    <header>
-        <div class="header-inner">
-            <a class="logo" href="/">Sarūrū</a>
-            <a class="back-link" href="/">Înapoi la pagina principală</a>
-        </div>
+    <header class="top">
+        <a class="logo" href="/">Sarūrū</a>
+        <a class="back" href="/">← Înapoi la pagina principală</a>
     </header>
 
-    <main>
-        <div class="eyebrow">Sarūrū</div>
-
+    <article>
         <h1>Politica de confidențialitate</h1>
-
         <p class="updated">Ultima actualizare: 3 decembrie 2026</p>
 
         <p>
-            Această politică explică modul în care Sarūrū colectează și utilizează
-            datele personale atunci când vizitezi site-ul nostru și te înscrii
-            pentru a primi informații despre lansarea produselor.
+            Această politică explică modul în care Sarūrū colectează și utilizează datele personale atunci când
+            vizitezi site-ul nostru și te înscrii pentru a afla când se lansează produsul.
         </p>
-
         <p>
-            Ne dorim să tratăm datele tale cu grijă și transparență. Nu colectăm
-            mai multe informații decât avem nevoie și nu vindem datele personale
-            către terți.
+            Nu colectăm mai multe informații decât avem nevoie și nu vindem datele personale către terți.
         </p>
 
         <h2>1. Cine suntem</h2>
-
         <p>Operatorul datelor personale este:</p>
-
         <p>
-            <strong>[Numele complet / denumirea societății sau PFA]</strong><br>
+            <strong>Sarūrū</strong><br>
             Brand: Sarūrū<br>
             Website: <a href="https://saruru.ro">https://saruru.ro</a><br>
-            Adresă: [Adresa profesională sau sediul social]<br>
-            Email de contact: [Adresa de email pentru solicitări privind datele personale]
+            Adresă: Cluj-Napoca<br>
+            Email de contact: [email in dezvoltare]
         </p>
-
         <p>
-            În sensul Regulamentului General privind Protecția Datelor (GDPR),
-            operatorul este entitatea care stabilește scopurile și mijloacele
-            prelucrării datelor personale.
+            În sensul Regulamentului General privind Protecția Datelor (GDPR), operatorul este cel care stabilește
+            scopurile și mijloacele prelucrării datelor personale.
         </p>
 
         <h2>2. Ce date colectăm</h2>
-
-        <p>
-            În prezent, prin formularul de înscriere de pe site, putem colecta
-            următoarele informații:
-        </p>
-
+        <p>Prin formularul de înscriere de pe site colectăm:</p>
         <ul>
-            <li><strong>Adresa de email</strong> – pentru a te putea anunța când Sarūrū se lansează.</li>
-            <li><strong>Data și ora înscrierii</strong> – pentru evidența înscrierilor.</li>
-            <li><strong>Adresa paginii de pe care te-ai înscris</strong> – pentru a înțelege sursa înscrierii.</li>
+            <li><strong>Adresa de email</strong>, pentru a te putea anunța când Sarūrū se lansează.</li>
+            <li><strong>Data și ora înscrierii</strong> și <strong>adresa paginii</strong> de pe care te-ai înscris.
+            </li>
+            <li><strong>Acordul tău</strong> (faptul că ai bifat căsuța), ca să putem arăta ce ai acceptat.</li>
         </ul>
-
         <p>
-            Nu solicităm numele, numărul de telefon sau alte informații personale
-            prin formularul de înscriere.
+            Nu îți cerem numele, numărul de telefon sau alte informații personale. Ca la orice site, serverul de
+            găzduire poate înregistra automat, în jurnale tehnice, adresa IP și date despre dispozitiv.
         </p>
 
         <h2>3. De ce folosim datele tale</h2>
-
-        <p>Folosim datele colectate pentru:</p>
-
         <ul>
-            <li>a-ți trimite un email atunci când Sarūrū devine disponibil;</li>
-            <li>a administra lista persoanelor interesate de lansare;</li>
-            <li>a preveni înscrierile automate sau abuzive;</li>
-            <li>a răspunde solicitărilor tale privind datele personale.</li>
+            <li>pentru a-ți trimite un email când Sarūrū devine disponibil;</li>
+            <li>pentru a administra lista persoanelor interesate;</li>
+            <li>pentru a preveni înscrierile automate sau abuzive;</li>
+            <li>pentru a răspunde solicitărilor tale privind datele personale.</li>
         </ul>
-
         <p>
-            Nu folosim adresa ta de email pentru newslettere sau comunicări
-            promoționale recurente fără un acord separat.
+            Nu folosim adresa ta pentru newslettere sau comunicări promoționale recurente fără un acord separat.
         </p>
 
-        <h2>4. Care este temeiul legal</h2>
-
+        <h2>4. Temeiul legal</h2>
         <p>
-            Prelucrăm adresa ta de email pe baza consimțământului exprimat prin
-            bifarea căsuței din formularul de înscriere, în conformitate cu
-            art. 6 alin. (1) lit. a) din GDPR.
+            Prelucrăm adresa ta de email pe baza consimțământului exprimat prin bifarea căsuței din formular, conform
+            art. 6 alin. (1) lit. a) din GDPR. Îl poți retrage oricând; retragerea nu afectează legalitatea
+            prelucrării făcute înainte de aceasta.
         </p>
 
+        <h2>5. Unde sunt stocate datele</h2>
         <p>
-            Retragerea consimțământului nu afectează legalitatea prelucrării
-            efectuate înainte de retragere.
+            Datele din formular sunt transmise prin Google Apps Script și păstrate într-un tabel Google Sheets, la
+            care are acces doar operatorul. Nu publicăm lista și nu permitem accesul public la ea.
         </p>
-
-        <h2>5. Unde stocăm datele</h2>
-
         <p>
-            Datele introduse în formular sunt transmise și stocate într-un tabel
-            Google Sheets, prin intermediul Google Apps Script.
-        </p>
-
-        <p>
-            Serviciile Google sunt utilizate pentru administrarea și păstrarea
-            înscrierilor. Google poate prelucra anumite date în calitate de
-            furnizor de servicii, conform termenilor și documentației sale
-            privind protecția datelor.
-        </p>
-
-        <p>
-            Nu publicăm lista de adrese de email și nu permitem accesul public
-            la aceasta.
+            Site-ul este găzduit de Vercel, iar fonturile sunt încărcate de la Google Fonts, ceea ce înseamnă că
+            adresa ta IP ajunge la aceste companii când deschizi pagina. Google și Vercel sunt companii cu sediul în
+            SUA; transferurile se fac pe baza mecanismelor prevăzute de GDPR (de exemplu clauze contractuale
+            standard sau Cadrul de protecție a datelor UE–SUA), conform documentației lor.
         </p>
 
         <h2>6. Cât timp păstrăm datele</h2>
-
         <p>
-            Păstrăm datele cât timp este necesar pentru scopul pentru care au
-            fost colectate, respectiv informarea persoanelor interesate despre
-            lansarea Sarūrū.
-        </p>
-
-        <p>
-            Dacă proiectul nu se lansează sau lista nu mai este utilizată,
-            vom șterge datele care nu mai sunt necesare.
-        </p>
-
-        <p>
-            Poți solicita ștergerea adresei tale de email în orice moment.
+            Păstrăm adresa ta până la lansarea Sarūrū, dar nu mai mult de 12 luni de la înscriere, sau până îți
+            retragi acordul. Dacă proiectul nu se lansează, ștergem lista.
         </p>
 
         <h2>7. Cui putem divulga datele</h2>
-
         <p>
-            Nu vindem, nu închiriem și nu distribuim adresele de email în scopuri
-            comerciale.
-        </p>
-
-        <p>
-            Datele pot fi accesate de furnizorii tehnici necesari funcționării
-            site-ului și administrării înscrierilor, precum Google, în condițiile
-            contractuale și legale aplicabile.
-        </p>
-
-        <p>
-            Putem divulga datele și atunci când acest lucru este impus de lege
-            sau solicitat în mod legal de autoritățile competente.
+            Nu vindem, nu închiriem și nu distribuim adresele de email în scopuri comerciale. Datele pot fi accesate
+            de furnizorii tehnici necesari funcționării site-ului și listei (Google, Vercel), în condițiile
+            contractuale și legale aplicabile, sau atunci când legea impune acest lucru.
         </p>
 
         <h2>8. Drepturile tale</h2>
-
         <p>În conformitate cu GDPR, ai următoarele drepturi:</p>
-
         <ul>
-            <li><strong>Dreptul de acces</strong> – poți solicita informații despre datele personale pe care le deținem.
+            <li><strong>acces</strong>: poți cere informații despre datele pe care le deținem;</li>
+            <li><strong>rectificare</strong>: poți cere corectarea datelor inexacte;</li>
+            <li><strong>ștergere</strong>: poți cere ștergerea adresei tale;</li>
+            <li><strong>restricționarea prelucrării</strong>, în anumite situații;</li>
+            <li><strong>portabilitatea datelor</strong>, în condițiile din GDPR;</li>
+            <li><strong>retragerea consimțământului</strong>, oricând;</li>
+            <li><strong>plângere</strong> la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter
+                Personal (ANSPDCP):
+                <a href="https://www.dataprotection.ro/" target="_blank"
+                    rel="noopener noreferrer">www.dataprotection.ro</a>.
             </li>
-            <li><strong>Dreptul la rectificare</strong> – poți solicita corectarea datelor inexacte.</li>
-            <li><strong>Dreptul la ștergere</strong> – poți solicita ștergerea datelor tale.</li>
-            <li><strong>Dreptul la restricționarea prelucrării</strong> – poți solicita limitarea utilizării datelor în
-                anumite situații.</li>
-            <li><strong>Dreptul la portabilitatea datelor</strong> – poți solicita primirea datelor într-un format
-                structurat, în condițiile prevăzute de GDPR.</li>
-            <li><strong>Dreptul de a retrage consimțământul</strong> – poți retrage oricând acordul pentru primirea
-                emailului de lansare.</li>
-            <li><strong>Dreptul de a depune o plângere</strong> – poți contacta Autoritatea Națională de Supraveghere a
-                Prelucrării Datelor cu Caracter Personal (ANSPDCP).</li>
         </ul>
-
         <p>
-            Pentru exercitarea acestor drepturi, ne poți scrie la
-            <strong>[Adresa de email de contact]</strong>.
+            Pentru dezabonare sau pentru oricare dintre drepturile de mai sus, scrie-ne la
+            <strong>[email in dezvoltare]</strong>, iar noi ștergem adresa ta.
         </p>
 
+        <h2>9. Analiză a traficului și cookie-uri</h2>
         <p>
-            Autoritatea de supraveghere din România este ANSPDCP:
-            <a href="https://www.dataprotection.ro/" target="_blank" rel="noopener noreferrer">
-                www.dataprotection.ro
-            </a>.
+            Folosim Google Tag Manager pentru a măsura traficul pe site (de exemplu paginile vizitate, tipul
+            dispozitivului și țara). Acesta poate folosi cookie-uri sau identificatori și poate transmite către Google
+            date precum adresa IP. Poți șterge sau bloca cookie-urile din setările browserului.
         </p>
-
-        <h2>9. Cookie-uri și tehnologii similare</h2>
-
         <p>
-            Site-ul poate utiliza cookie-uri sau tehnologii similare pentru
-            funcționare, analiză și măsurarea traficului.
-        </p>
-
-        <p>
-            Cookie-urile neesențiale, inclusiv cele utilizate în scopuri de
-            analiză sau marketing, vor fi folosite numai în condițiile și cu
-            acordul cerut de legislația aplicabilă.
-        </p>
-
-        <p>
-            Pentru detalii despre cookie-urile utilizate și opțiunile de
-            gestionare a acestora, poți consulta
-            <a href="/cookies">Politica privind cookie-urile</a>, dacă este cazul.
+            Nu folosim cookie-uri de marketing. Dacă vom adăuga astfel de instrumente, vom actualiza această pagină.
         </p>
 
         <h2>10. Modificări ale politicii</h2>
-
         <p>
-            Putem actualiza această politică atunci când se schimbă modul în care
-            funcționează site-ul sau felul în care prelucrăm datele personale.
-        </p>
-
-        <p>
-            Versiunea actualizată va fi publicată pe această pagină, împreună
-            cu data ultimei modificări.
+            Putem actualiza această politică atunci când se schimbă modul în care funcționează site-ul sau felul în
+            care prelucrăm datele. Versiunea nouă se publică aici, cu data ultimei modificări.
         </p>
 
         <h2>11. Contact</h2>
-
         <p>
-            Dacă ai întrebări despre această politică sau despre modul în care
-            sunt prelucrate datele tale, ne poți contacta la:
+            Pentru întrebări despre această politică ne poți scrie la <strong>[email in dezvoltare]</strong>.
         </p>
-
-        <p>
-            <strong>[Adresa de email de contact]</strong>
-        </p>
-
         <p>Îți mulțumim pentru interesul acordat Sarūrū.</p>
+    </article>
 
-    </main>
-
-    <footer>
-        © <span id="year">2026</span> Sarūrū. Toate drepturile rezervate.
-    </footer>
-
-    <script>
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-    </script>
-
+    <div class="paperOverlay" aria-hidden="true"></div>
 </body>
 
 </html>
