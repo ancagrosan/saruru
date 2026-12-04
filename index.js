@@ -34,17 +34,17 @@ const LAYOUT = {
     waterTop: 0.8,
     fadeFrom: 0.2,
     fadeTo: 0.6,
-    handWidth: [0.95, 420],
+    handWidth: [1.05, 460],
     handRange: 0.7,
   },
 };
 
 // assets/images/hand.svg (SVG units): where the salt leaves the fingertips (see the comment at
 // the top of the file), the highest drawn point, and how wide the hand is, arm excluded.
-const HAND = { tip: { x: 39.6, y: 99.4 }, top: 6, drawnWidth: 560 };
+const HAND = { tip: { x: 49.8, y: 95.1 }, top: 6, drawnWidth: 560 };
 
 const CONFIG = {
-  startDelaySeconds: 0.7, // the hand slides in first, then the salt starts
+  startDelaySeconds: 0.9, // the hand slides in first, then the salt starts
   rampSeconds: 0.5,
   grainsPerFrame: 12,
   gravity: 0.35,
@@ -182,7 +182,7 @@ function spawnGrains(dt) {
     const z = 0.7 + Math.random() * 0.3; // grain "weight": smaller grains are slower
     grains.push({
       x: x + gauss() * 3,
-      y: tipY + 4,
+      y: tipY + 1,
       vx: gauss() * CONFIG.fan + CONFIG.drift,
       vy: 3 + Math.random() * 2,
       z,
