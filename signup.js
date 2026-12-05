@@ -1,6 +1,6 @@
 // Web app URL of the Google Apps Script that writes to the sheet.
 const SIGNUP_URL =
-  "https://script.google.com/macros/s/AKfycbzSdSE6JsneV7UFWUvXF7t_Tl3yBChipS8aGabCu1Qe_Xq_ElufHk6WoMU8SoR_7k2w/exec";
+  "https://script.google.com/macros/s/AKfycby2ewAIBt77ZKwg5nf0fTZmt_8cFIUS2TeQ55pXoma4BJWX4XSm-4qKUhfuV1-ZJJRF/exec";
 
 const form = document.getElementById("signup");
 const status = document.querySelector(".signup-status");
