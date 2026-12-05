@@ -41,7 +41,7 @@ const LAYOUT = {
 
 // assets/images/hand.svg (SVG units): where the salt leaves the fingertips (see the comment at
 // the top of the file), the highest drawn point, and how wide the hand is, arm excluded.
-const HAND = { tip: { x: 49.8, y: 95.1 }, top: 6, drawnWidth: 560 };
+const HAND = { tip: { x: 49.8, y: 108 }, top: 6, drawnWidth: 560 };
 
 const CONFIG = {
   startDelaySeconds: 0.9, // the hand slides in first, then the salt starts

@@ -157,7 +157,7 @@ h1 {
     max-width: 36em;
     margin: 0 0 min(1.25rem, 2svh);
     font-family: var(--font-serif);
-    font-size: clamp(1rem, min(2vw, 2.6svh), 1.5rem);
+    font-size: clamp(1.3rem, min(2vw, 2.6svh), 1.6rem);
     line-height: 1.4;
 }
 
