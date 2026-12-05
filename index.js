@@ -103,7 +103,7 @@ function layoutScene() {
     // On a phone the text spans the whole width, so the hand starts below the last line of it.
     const text = document.querySelector("main").lastElementChild;
     const textBottom = text.getBoundingClientRect().bottom + scrollY;
-    tipY = Math.max(tipY, textBottom + 40 + (HAND.tip.y - HAND.top) * handScale());
+    tipY = Math.max(tipY, textBottom + 124 + (HAND.tip.y - HAND.top) * handScale());
     waterTop = Math.min(height - 40, Math.max(waterTop, tipY + 80));
   }
   placeHand();
