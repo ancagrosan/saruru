@@ -5,6 +5,14 @@ const SIGNUP_URL =
 const form = document.getElementById("signup");
 const status = document.querySelector(".signup-status");
 
+function trackLaunchSignup() {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "generate_lead",
+    form_name: "launch_waitlist",
+  });
+}
+
 if (form) {
   const { email, consent, website } = form.elements;
   const button = form.querySelector('button[type="submit"]');
@@ -40,6 +48,9 @@ if (form) {
       // "no-cors": Google's script sends no CORS headers, so the answer cannot be read here.
       // The request still arrives. Only a network failure ends up in the catch.
       await fetch(SIGNUP_URL, { method: "POST", mode: "no-cors", body });
+
+      trackLaunchSignup();
+
       form.hidden = true;
       message("success");
     } catch (error) {
