@@ -1,7 +1,6 @@
 const canvas = document.getElementById("salt");
 const ctx = canvas.getContext("2d");
 const hand = document.getElementById("hand");
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TAU = Math.PI * 2;
 
 // Colors come from main.css, so there is a single source of truth.
@@ -122,15 +121,10 @@ function init() {
 
   grains = [];
   ripples = [];
-  elapsed = reduceMotion ? CONFIG.rampSeconds : -CONFIG.startDelaySeconds;
+  elapsed = -CONFIG.startDelaySeconds;
   layoutScene();
 
-  if (reduceMotion) {
-    for (let i = 0; i < 200; i++) update(1);
-    draw();
-  } else {
-    wake();
-  }
+  wake();
 }
 
 /* ---------- Scroll: the hand slides away and the water fades, and both come back ---------- */
@@ -141,18 +135,14 @@ function onScroll() {
   fadeProgress = Math.min(1, scrollY / (height * CONFIG.fadeRange));
   canvas.style.opacity = 1 - ease(fadeProgress);
 
-  if (reduceMotion) {
-    hand.style.opacity = 1 - handProgress; // fade instead of sliding
-  } else {
-    hand.style.transform = `translateX(${ease(handProgress) * handTravel}px)`;
-    if (fadeProgress < 1) wake();
-  }
+  hand.style.transform = `translateX(${ease(handProgress) * handTravel}px)`;
+  if (fadeProgress < 1) wake();
 }
 
 /* ---------- Animation loop (stops by itself when there is nothing left to move) ---------- */
 
 function wake() {
-  if (rafId || reduceMotion) return;
+  if (rafId) return;
   lastTime = performance.now();
   rafId = requestAnimationFrame(frame);
 }

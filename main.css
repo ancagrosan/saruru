@@ -291,14 +291,3 @@ h1 {
         padding-top: 14vh;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    main,
-    #hand.ready {
-        animation: none;
-    }
-}
