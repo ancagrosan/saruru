@@ -3,20 +3,16 @@ const ctx = canvas.getContext("2d");
 const hand = document.getElementById("hand");
 const TAU = Math.PI * 2;
 
-// Colors come from main.css, so there is a single source of truth.
+// Culorile sunt preluate din main.css.
 const css = getComputedStyle(document.documentElement);
 const color = (name) => css.getPropertyValue(name).trim();
+
 const COLORS = {
   bg: color("--blue"),
-  deep: color("--blue-dark"), // the water, and the shadow under each grain
+  deep: color("--blue-dark"),
   salt: color("--salt"),
 };
 
-// Layout as fractions of the viewport. tipX/tipY: where the fingertips are.
-// waterTop: where the water starts. fadeFrom/fadeTo: how the water fades in from the left.
-// handWidth: [fraction of the viewport width, max in px] for the hand (arm excluded).
-// handRange: how far the page scrolls (as a fraction of the screen height) before the hand
-// has slid completely off the screen. Bigger means slower.
 const LAYOUT = {
   wide: {
     tipX: 0.72,
@@ -38,83 +34,92 @@ const LAYOUT = {
   },
 };
 
-// assets/images/hand.svg (SVG units): where the salt leaves the fingertips (see the comment at
-// the top of the file), the highest drawn point, and how wide the hand is, arm excluded.
-const HAND = { tip: { x: 49.8, y: 108 }, top: 6, drawnWidth: 560 };
+// Dimensiunile viewBox-ului noului SVG.
+// Punctul de plecare al sării este în zona vârfului degetelor.
+const HAND = {
+  width: 1772.06,
+  height: 435.97,
+  tip: { x: 14.56, y: 320.8 },
+  top: 15,
+};
 
 const CONFIG = {
-  startDelaySeconds: 0.9, // the hand slides in first, then the salt starts
+  startDelaySeconds: 0.9,
   rampSeconds: 0.5,
   grainsPerFrame: 12,
   gravity: 0.35,
   maxFallSpeed: 13,
-  fan: 0.8, // sideways spread of the pour
-  drift: -0.3, // leans left, away from the hand
+  fan: 0.8,
+  drift: -0.3,
   rippleChance: 0.005,
   maxRipples: 14,
   rippleSeconds: 2.6,
-  fadeRange: 0.6, // the water and the pour are gone after scrolling this fraction of the screen height
+  fadeRange: 0.6,
 };
 
 let width, height, layout, tipX, tipY, waterTop, handTravel;
 let grains = [];
 let ripples = [];
-let handProgress = 0; // 0 at the top of the page, 1 once the hand is off the screen
-let fadeProgress = 0; // 0 at the top of the page, 1 once the water has faded away
+let handProgress = 0;
+let fadeProgress = 0;
 let elapsed = 0;
 let lastTime = 0;
-let rafId = 0; // 0 while the loop is stopped
+let rafId = 0;
 
-const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; // about -1..1
+const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+
 const ease = (t) => t * t * (3 - 2 * t);
 
 /* ---------- Layout ---------- */
 
 function handScale() {
   const [fraction, max] = layout.handWidth;
-  return Math.min(width * fraction, max) / HAND.drawnWidth;
+  return Math.min(width * fraction, max) / HAND.width;
 }
 
-// Sizes the hand and moves it so its fingertips sit exactly on (tipX, tipY).
 function placeHand() {
-  if (!hand.naturalWidth) return; // image not loaded (yet)
+  if (!hand.complete) return;
+
   const scale = handScale();
   const left = tipX - HAND.tip.x * scale;
-  // The arm is very long, so it is cropped at the screen edge (object-fit: cover in main.css)
-  // rather than sticking out: on phones, content wider than the screen makes the page zoom out.
-  const visibleWidth = Math.min(hand.naturalWidth * scale, width - left);
+  const fullWidth = HAND.width * scale;
+  const visibleWidth = Math.min(fullWidth, width - left);
 
   hand.style.left = `${left}px`;
   hand.style.top = `${tipY - HAND.tip.y * scale}px`;
   hand.style.width = `${visibleWidth}px`;
-  hand.style.height = `${hand.naturalHeight * scale}px`;
-  handTravel = visibleWidth + 20; // how far to the right it must go to be off screen
-  hand.classList.add("ready"); // only now is it shown, and its slide-in starts
+  hand.style.height = `${HAND.height * scale}px`;
+
+  handTravel = visibleWidth + 20;
+  hand.classList.add("ready");
 }
 
 function layoutScene() {
   layout = width < 700 ? LAYOUT.narrow : LAYOUT.wide;
+
   tipX = width * layout.tipX;
   tipY = height * layout.tipY;
   waterTop = height * layout.waterTop;
 
   if (layout === LAYOUT.narrow) {
-    // On a phone the text spans the whole width, so the hand starts below the last line of it.
     const text = document.querySelector("main").lastElementChild;
     const textBottom = text.getBoundingClientRect().bottom + scrollY;
+
     tipY = Math.max(tipY, textBottom + 124 + (HAND.tip.y - HAND.top) * handScale());
+
     waterTop = Math.min(height - 40, Math.max(waterTop, tipY + 80));
   }
+
   placeHand();
   onScroll();
 }
 
 function init() {
-  // The canvas is 100lvh tall in main.css, so these stay constant when a phone's address
-  // bar slides in and out. (window.innerHeight does not.)
   width = canvas.clientWidth;
   height = canvas.clientHeight;
+
   const dpr = Math.min(devicePixelRatio || 1, 2);
+
   canvas.width = width * dpr;
   canvas.height = height * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -122,54 +127,69 @@ function init() {
   grains = [];
   ripples = [];
   elapsed = -CONFIG.startDelaySeconds;
-  layoutScene();
 
+  layoutScene();
   wake();
 }
 
-/* ---------- Scroll: the hand slides away and the water fades, and both come back ---------- */
+/* ---------- Scroll ---------- */
 
 function onScroll() {
   if (!height) return;
+
   handProgress = Math.min(1, scrollY / (height * layout.handRange));
+
   fadeProgress = Math.min(1, scrollY / (height * CONFIG.fadeRange));
+
   canvas.style.opacity = 1 - ease(fadeProgress);
 
   hand.style.transform = `translateX(${ease(handProgress) * handTravel}px)`;
+
   if (fadeProgress < 1) wake();
 }
 
-/* ---------- Animation loop (stops by itself when there is nothing left to move) ---------- */
+/* ---------- Animation loop ---------- */
 
 function wake() {
   if (rafId) return;
+
   lastTime = performance.now();
   rafId = requestAnimationFrame(frame);
 }
 
 function frame(now) {
-  const dt = Math.min((now - lastTime) / 16.67, 3); // 1 = one frame at 60fps
+  const dt = Math.min((now - lastTime) / 16.67, 3);
+
   lastTime = now;
   elapsed += dt / 60;
+
   update(dt);
   draw();
 
   const idle = fadeProgress >= 1 && !grains.length && !ripples.length;
+
   rafId = idle ? 0 : requestAnimationFrame(frame);
 }
 
 function pourRate() {
   const ramp = Math.min(1, Math.max(0, elapsed / CONFIG.rampSeconds));
-  const swell = 0.7 + 0.2 * Math.sin(elapsed * 3.1) + 0.1 * Math.sin(elapsed * 7.3); // uneven pour
-  return CONFIG.grainsPerFrame * ramp * swell * (1 - fadeProgress); // stops as the water fades
+
+  const swell = 0.7 + 0.2 * Math.sin(elapsed * 3.1) + 0.1 * Math.sin(elapsed * 7.3);
+
+  return CONFIG.grainsPerFrame * ramp * swell * (1 - fadeProgress);
 }
 
 function spawnGrains(dt) {
   if (elapsed < 0) return;
-  const x = tipX + ease(handProgress) * handTravel; // the pour follows the hand
+
+  // Sarea urmează poziția degetelor când mâna se deplasează.
+  const x = tipX + ease(handProgress) * handTravel;
+
   const count = Math.round(pourRate() * dt + Math.random() * (1 - fadeProgress));
+
   for (let i = 0; i < count; i++) {
-    const z = 0.7 + Math.random() * 0.3; // grain "weight": smaller grains are slower
+    const z = 0.7 + Math.random() * 0.3;
+
     grains.push({
       x: x + gauss() * 3,
       y: tipY + 1,
@@ -177,12 +197,11 @@ function spawnGrains(dt) {
       vy: 3 + Math.random() * 2,
       z,
       r: (1.1 + Math.random() * 1.4) * z,
-      depth: 8 + Math.random() * 20, // how far it sinks before vanishing
+      depth: 8 + Math.random() * 20,
     });
   }
 }
 
-// Removes item i by swapping in the last one (order does not matter).
 function removeAt(list, i) {
   list[i] = list[list.length - 1];
   list.pop();
@@ -212,11 +231,12 @@ function update(dt) {
 
 /* ---------- Drawing ---------- */
 
-// Horizontal gradient from the page color to `to`, across the water's fade zone.
 function fadeIn(to) {
   const gradient = ctx.createLinearGradient(width * layout.fadeFrom, 0, width * layout.fadeTo, 0);
+
   gradient.addColorStop(0, COLORS.bg);
   gradient.addColorStop(1, to);
+
   return gradient;
 }
 
@@ -253,15 +273,16 @@ function drawRipples() {
   ctx.restore();
 }
 
-// Fills all grains in `list` as one path (fast). dx/dy/grow offset and enlarge them.
 function fillGrains(list, fill, alpha, dx = 0, dy = 0, grow = 0) {
   ctx.globalAlpha = alpha;
   ctx.fillStyle = fill;
   ctx.beginPath();
+
   for (const g of list) {
     ctx.moveTo(g.x + dx + g.r + grow, g.y + dy);
     ctx.arc(g.x + dx, g.y + dy, g.r + grow, 0, TAU);
   }
+
   ctx.fill();
 }
 
@@ -270,21 +291,25 @@ const sinking = [];
 
 function drawGrains() {
   inAir.length = sinking.length = 0;
-  for (const g of grains) (g.y <= waterTop ? inAir : sinking).push(g);
 
-  // Dark teal (not the light oat color) so each white grain keeps a visible edge on the blue.
-  fillGrains(inAir, COLORS.deep, 0.3, 0.4, 1.2, 0.3); // soft shadow
-  fillGrains(inAir, COLORS.deep, 0.5, 0, 0, 0.6); // thin outline keeps each grain distinct
+  for (const g of grains) {
+    (g.y <= waterTop ? inAir : sinking).push(g);
+  }
+
+  fillGrains(inAir, COLORS.deep, 0.3, 0.4, 1.2, 0.3);
+  fillGrains(inAir, COLORS.deep, 0.5, 0, 0, 0.6);
   fillGrains(inAir, COLORS.salt, 1);
 
   for (const g of sinking) {
     fillGrains([g], COLORS.salt, Math.max(0, 1 - (g.y - waterTop) / g.depth));
   }
+
   ctx.globalAlpha = 1;
 }
 
 function draw() {
   ctx.clearRect(0, 0, width, height);
+
   drawWater();
   drawRipples();
   drawGrains();
@@ -294,22 +319,25 @@ function draw() {
 
 addEventListener("scroll", onScroll, { passive: true });
 
-// Phones fire "resize" whenever the address bar slides away while scrolling. The canvas keeps
-// its size then, so only start over when the size really changed (rotation, window resize).
 let resizeTimer;
+
 addEventListener("resize", () => {
   clearTimeout(resizeTimer);
+
   resizeTimer = setTimeout(() => {
-    if (canvas.clientWidth !== width || canvas.clientHeight !== height) init();
+    if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
+      init();
+    }
   }, 200);
 });
 
-// The fonts arrive after the first render and change the height of the text, so measure again.
-document.fonts?.ready.then(() => width && layoutScene());
+document.fonts?.ready.then(() => {
+  if (width) layoutScene();
+});
 
-// Start once the hand image is ready, so it can be measured.
-if (hand.complete) init();
-else {
+if (hand.complete) {
+  init();
+} else {
   hand.addEventListener("load", init, { once: true });
   hand.addEventListener("error", init, { once: true });
 }
