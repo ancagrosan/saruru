@@ -15,8 +15,8 @@ const COLORS = {
 
 const LAYOUT = {
   wide: {
-    tipX: 0.79,
-    tipY: 0.34,
+    tipX: 0.8,
+    tipY: 0.44,
     waterTop: 0.82,
     fadeFrom: 0.3,
     fadeTo: 0.68,
