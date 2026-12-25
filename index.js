@@ -15,21 +15,21 @@ const COLORS = {
 
 const LAYOUT = {
   wide: {
-    tipX: 0.72,
+    tipX: 0.79,
     tipY: 0.34,
     waterTop: 0.82,
     fadeFrom: 0.3,
     fadeTo: 0.68,
-    handWidth: [0.34, 520],
+    handWidth: [0.22, 420],
     handRange: 1,
   },
   narrow: {
-    tipX: 0.42,
+    tipX: 0.55,
     tipY: 0.5,
     waterTop: 0.8,
     fadeFrom: 0.2,
     fadeTo: 0.6,
-    handWidth: [1.05, 460],
+    handWidth: [0.6, 200],
     handRange: 0.7,
   },
 };
